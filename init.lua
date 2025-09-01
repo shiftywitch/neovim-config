@@ -1,23 +1,16 @@
--- Theme
+require "config.lsp"
+require "plugins.completions"
+
 vim.pack.add({
-    { src = "https://github.com/echasnovski/mini.pick" },
-    { src = "https://github.com/neovim/nvim-lspconfig" },
+    { src = "https://github.com/ibhagwan/fzf-lua" },
     { src = "https://github.com/vague2k/vague.nvim" },
+    { src = "https://github.com/stevearc/oil.nvim" }
 })
 
-require "mini.pick".setup()
-
+--Theme
 vim.cmd.colorscheme("vague")
 
--- Lsp
-vim.lsp.enable({ "lua_ls" })
-vim.keymap.set("n", "<leader>lf", vim.lsp.buf.format)
-
-vim.diagnostic.config({
-    virtual_lines = {
-        current_line = true,
-    }
-})
+require "oil".setup()
 
 -- Basic settings
 vim.g.mapleader = " "
@@ -88,7 +81,7 @@ vim.keymap.set("n", "N", "Nzzzv", { desc = "Previous search result (centered)" }
 vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Half page down (centered)" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered)" })
 
-vim.keymap.set("n", "<leader>f", ":Pick files<CR>")
+vim.keymap.set("n", "<leader>t", ":FzfLua files<CR>")
 
 -- Buffer navibation
 vim.keymap.set("n", "<leader>bn", ":bnext<CR>", { desc = "Next buffer" })
@@ -113,7 +106,7 @@ vim.keymap.set("v", "<", "<gv", { desc = "Indent left and reselect" })
 vim.keymap.set("v", ">", ">gv", { desc = "Indent right and reselect" })
 
 -- Quick file navigation
-vim.keymap.set("n", "<leader>e", ":Explore<CR>", { desc = "Open file explorer" })
+vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open file explorer" })
 vim.keymap.set("n", "<leader>ff", ":find ", { desc = "Find file" })
 
 -- Quick config editing
