@@ -4,13 +4,15 @@ require "plugins.completions"
 vim.pack.add({
     { src = "https://github.com/ibhagwan/fzf-lua" },
     { src = "https://github.com/vague2k/vague.nvim" },
-    { src = "https://github.com/stevearc/oil.nvim" }
+    { src = "https://github.com/stevearc/oil.nvim" },
+    { src = "https://github.com/nvim-mini/mini.icons" }
 })
 
 --Theme
 vim.cmd.colorscheme("vague")
 
-require "oil".setup()
+require("mini.icons").setup()
+require("oil").setup()
 
 -- Basic settings
 vim.g.mapleader = " "
@@ -82,6 +84,8 @@ vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Half page down (centered)" })
 vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered)" })
 
 vim.keymap.set("n", "<leader>t", ":FzfLua files<CR>")
+vim.keymap.set("n", "<leader>bl", ":FzfLua buffers<CR>")
+vim.keymap.set("n", "<leader>g", ":FzfLua grep<CR>")
 
 -- Buffer navibation
 vim.keymap.set("n", "<leader>bn", ":bnext<CR>", { desc = "Next buffer" })
